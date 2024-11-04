@@ -13,5 +13,5 @@ setup(
     author = "Rauhan Ahmed Siddiqui",
     author_email = "rauhaan.siddiqui@gmail.com",
     packages = find_packages(where = "."), 
-    requires = getRequirements()
+    install_requires = getRequirements()
 )

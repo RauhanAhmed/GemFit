@@ -1,5 +1,5 @@
+from src.utils.functions import getImages, getConfig
 from src.pipelines.completePipeline import Pipeline
-from src.utils.functions import getImages
 import gradio as gr
 
 # initializing the pipeline for clothing and necklace try-ons
@@ -49,4 +49,8 @@ with gr.Blocks(title = "GemFit") as interface:
     submit.click(fn = pipeline.clothingTryOn, inputs = [inputImage, selectedNecklace], outputs = [outputOne, outputTwo, outputThree])
 
 # Launch the Gradio interface with debug mode enabled
-interface.launch(server_name = "0.0.0.0", server_port = 7860)
+config = getConfig(path = "config.ini")
+interface.launch(
+    server_name = config.get("WEBSERVER", "host"),
+    server_port = config.getint("WEBSERVER", "port")
+) 
